@@ -1,0 +1,1086 @@
+# movIA - Interfaz paleta azul, azul marino, blanco
+
+# Colores: azul #007AFF, azul marino #0a1628, blanco #FFFFFF
+# Primary azul: 0, 0.48, 1
+# Azul marino: 0.04, 0.09, 0.16
+# Blanco: 1, 1, 1
+# Fondo claro: 0.95, 0.97, 1
+
+# Estilo para campos de texto - editable, permite escribir
+# canvas.before con Color oscuro evita que el canvas del padre blanquee el texto
+<-AuthTextInput@TextInput>:
+    size_hint_y: None
+    height: "52dp"
+    multiline: False
+    padding: "14dp", "16dp"
+    font_size: "16sp"
+    readonly: False
+    background_normal: ""
+    background_active: ""
+    background_disabled_normal: ""
+    background_color: 0.95, 0.97, 1, 1
+    foreground_color: 0.05, 0.1, 0.25, 1
+    cursor_color: 0, 0.48, 1, 1
+    hint_text_color: 0.4, 0.5, 0.7, 1
+    write_tab: False
+    canvas.before:
+        Color:
+            rgba: 0.05, 0.1, 0.25, 1
+
+# Botón secundario - fondo gris oscuro, texto blanco (sin canvas para que el texto se vea)
+<-RoundedButton@Button>:
+    size_hint_y: None
+    height: "38dp"
+    background_color: 0.35, 0.4, 0.5, 1
+    background_normal: ""
+    background_down: ""
+    font_size: "15sp"
+    color: 1, 1, 1, 1
+    bold: True
+
+# Botón destacado (Volver, Saltar, Calibrar) - fondo azul sólido, texto blanco
+<-HighlightButton@Button>:
+    size_hint_y: None
+    height: "38dp"
+    background_color: 0, 0.48, 1, 1
+    background_normal: ""
+    background_down: ""
+    font_size: "15sp"
+    color: 1, 1, 1, 1
+    bold: True
+
+<AuthRequiredScreen>:
+    name: "auth_required"
+    canvas.before:
+        Color:
+            rgba: 0.92, 0.95, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    AnchorLayout:
+        anchor_x: "center"
+        anchor_y: "center"
+        padding: "40dp", "60dp"
+        # Tarjeta blanca estilo modal centrada
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: 0.9, None
+            height: "260dp"
+            padding: "32dp", "28dp"
+            spacing: "20dp"
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [24,]
+            # Icono de advertencia (círculo amarillo con !)
+            FloatLayout:
+                size_hint_y: None
+                height: "80dp"
+                Widget:
+                    size_hint: None, None
+                    size: "72dp", "72dp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                    canvas.before:
+                        Color:
+                            rgba: 1, 0.8, 0.2, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+                Label:
+                    text: "!"
+                    font_size: "42sp"
+                    bold: True
+                    color: 0.2, 0.15, 0, 1
+                    size_hint: None, None
+                    size: "72dp", "72dp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+            Label:
+                text: "Autenticación Requerida"
+                font_size: "22sp"
+                bold: True
+                color: 0.05, 0.1, 0.25, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+            Label:
+                text: "Debes iniciar sesión para acceder a movIA y guardar tu progreso."
+                font_size: "16sp"
+                color: 0.35, 0.4, 0.5, 1
+                size_hint_y: None
+                height: "48dp"
+                halign: "center"
+
+<AuthScreen>:
+    name: "auth"
+    canvas.before:
+        Color:
+            rgba: 0.92, 0.95, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    ScrollView:
+        do_scroll_x: False
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: "24dp", "32dp"
+            spacing: "20dp"
+
+            Widget:
+                size_hint_y: None
+                height: "20dp"
+
+            # Logo movIA
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: "120dp"
+                padding: "20dp", "10dp"
+
+                Label:
+                    text: "movIA"
+                    font_size: "48sp"
+                    bold: True
+                    color: 0, 0.35, 0.8, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Label:
+                    text: "Entrena con IA"
+                    font_size: "14sp"
+                    color: 0.2, 0.4, 0.7, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+            # Título bienvenida
+            Label:
+                text: "Bienvenid@"
+                font_size: "28sp"
+                bold: True
+                color: 0.05, 0.2, 0.5, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            Label:
+                text: "Inicia sesión para continuar"
+                font_size: "15sp"
+                color: 0.2, 0.35, 0.6, 1
+                size_hint_y: None
+                height: self.texture_size[1] + dp(4)
+
+            Widget:
+                size_hint_y: None
+                height: "8dp"
+
+            # Tarjeta blanca con formulario
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "24dp", "20dp"
+                spacing: "16dp"
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20,]
+
+                Label:
+                    text: "Correo electrónico"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: auth_email
+                            hint_text: "tu@email.com"
+                            write_tab: False
+
+                Label:
+                    text: "Contraseña"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: auth_password
+                            hint_text: "••••••••"
+                            password: True
+                            write_tab: False
+
+                Button:
+                    text: "¿Olvidaste tu contraseña?"
+                    size_hint_y: None
+                    height: "36dp"
+                    background_color: 0, 0, 0, 0
+                    background_normal: ""
+                    background_down: ""
+                    color: 0, 0.4, 0.9, 1
+                    font_size: "14sp"
+                    on_release: app.show_forgot_password()
+
+                Button:
+                    text: "Iniciar sesión"
+                    size_hint_y: None
+                    height: "52dp"
+                    background_color: 0, 0.48, 1, 1
+                    background_normal: ""
+                    background_down: ""
+                    color: 1, 1, 1, 1
+                    font_size: "16sp"
+                    bold: True
+                    on_release: app.do_login()
+
+                Label:
+                    text: "o continúa con"
+                    font_size: "14sp"
+                    color: 0.56, 0.56, 0.58, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Button:
+                    text: "Google"
+                    size_hint_y: None
+                    height: "48dp"
+                    background_color: 0.98, 0.98, 0.98, 1
+                    background_normal: ""
+                    background_down: ""
+                    color: 0.2, 0.2, 0.25, 1
+                    font_size: "15sp"
+                    on_release: app.do_google_login()
+
+                Button:
+                    text: "¿No tienes cuenta? Regístrate gratis"
+                    size_hint_y: None
+                    height: "36dp"
+                    background_color: 0, 0, 0, 0
+                    background_normal: ""
+                    background_down: ""
+                    color: 0.5, 0.45, 0.6, 1
+                    font_size: "14sp"
+                    on_release: app.go_to_register()
+
+            Widget:
+
+<RegisterScreen>:
+    name: "register"
+    canvas.before:
+        Color:
+            rgba: 0.92, 0.95, 1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    ScrollView:
+        do_scroll_x: False
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: "24dp", "32dp"
+            spacing: "20dp"
+
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: None
+                height: "44dp"
+
+                Button:
+                    text: "← Volver"
+                    size_hint_x: None
+                    width: "100dp"
+                    background_color: 0, 0, 0, 0
+                    background_normal: ""
+                    background_down: ""
+                    color: 0, 0.48, 1, 1
+                    font_size: "15sp"
+                    on_release: app.go_to_auth()
+
+                Label:
+                    text: "Crear cuenta"
+                    font_size: "20sp"
+                    bold: True
+                    color: 0.05, 0.2, 0.5, 1
+
+            Label:
+                text: "Regístrate para guardar tu progreso"
+                font_size: "15sp"
+                color: 0.2, 0.35, 0.6, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "24dp", "20dp"
+                spacing: "16dp"
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20,]
+
+                Label:
+                    text: "Nombre"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: reg_name
+                            hint_text: "Tu nombre"
+
+                Label:
+                    text: "Apellidos"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: reg_lastname
+                            hint_text: "Tus apellidos"
+
+                Label:
+                    text: "Fecha de nacimiento"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: reg_birthdate
+                            hint_text: "DD/MM/AAAA (ej: 15/03/1990)"
+
+                Label:
+                    text: "Correo electrónico"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: reg_email
+                            hint_text: "tu@email.com"
+
+                Label:
+                    text: "Contraseña"
+                    font_size: "14sp"
+                    color: 0.05, 0.15, 0.4, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "56dp"
+                    padding: 2, 2
+                    canvas.before:
+                        Color:
+                            rgba: 0.1, 0.35, 0.7, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10,]
+                    BoxLayout:
+                        canvas.before:
+                            Color:
+                                rgba: 1, 1, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8,]
+                        AuthTextInput:
+                            id: reg_password
+                            hint_text: "Mínimo 6 caracteres"
+                            password: True
+                    
+                Button:
+                    text: "Registrarme"
+                    size_hint_y: None
+                    height: "52dp"
+                    background_color: 0, 0.48, 1, 1
+                    background_normal: ""
+                    background_down: ""
+                    color: 1, 1, 1, 1
+                    font_size: "16sp"
+                    bold: True
+                    on_release: app.do_register()
+
+                Button:
+                    text: "¿Ya tienes cuenta? Inicia sesión"
+                    size_hint_y: None
+                    height: "36dp"
+                    background_color: 0, 0, 0, 0
+                    background_normal: ""
+                    background_down: ""
+                    color: 0, 0.4, 0.9, 1
+                    font_size: "14sp"
+                    on_release: app.go_to_auth()
+
+            Widget:
+
+<ProfileScreen>:
+    name: "profile"
+    canvas.before:
+        Color:
+            rgba: 0.92, 0.88, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    ScrollView:
+        do_scroll_x: False
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: "24dp", "32dp"
+            spacing: "20dp"
+
+            Label:
+                text: "¿Cuál es tu nivel?"
+                font_size: "26sp"
+                bold: True
+                color: 0.35, 0.2, 0.6, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            Label:
+                text: "Selecciona tu perfil para personalizar tu experiencia"
+                font_size: "15sp"
+                color: 0.5, 0.45, 0.6, 1
+                size_hint_y: None
+                height: self.texture_size[1] + dp(8)
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: "14dp"
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "110dp"
+                    padding: "16dp", "12dp"
+                    spacing: "4dp"
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [14,]
+
+                    Button:
+                        text: "Principiante"
+                        size_hint_y: None
+                        height: "36dp"
+                        background_color: 0, 0, 0, 0
+                        background_normal: ""
+                        background_down: ""
+                        color: 0.35, 0.2, 0.6, 1
+                        font_size: "16sp"
+                        bold: True
+                        on_release: app.set_profile("principiante")
+
+                    Label:
+                        text: "Estás empezando a entrenar. Te guiaremos paso a paso con ejercicios básicos y descansos adecuados para que ganes confianza."
+                        font_size: "13sp"
+                        color: 0.5, 0.5, 0.55, 1
+                        text_size: 350, None
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "110dp"
+                    padding: "16dp", "12dp"
+                    spacing: "4dp"
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [14,]
+
+                    Button:
+                        text: "Intermedio"
+                        size_hint_y: None
+                        height: "36dp"
+                        background_color: 0, 0, 0, 0
+                        background_normal: ""
+                        background_down: ""
+                        color: 0.35, 0.2, 0.6, 1
+                        font_size: "16sp"
+                        bold: True
+                        on_release: app.set_profile("intermedio")
+
+                    Label:
+                        text: "Ya tienes experiencia. Ejercicios más intensos y variados para seguir progresando y alcanzar tus metas."
+                        font_size: "13sp"
+                        color: 0.5, 0.5, 0.55, 1
+                        text_size: 350, None
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: "110dp"
+                    padding: "16dp", "12dp"
+                    spacing: "4dp"
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [14,]
+
+                    Button:
+                        text: "Avanzado"
+                        size_hint_y: None
+                        height: "36dp"
+                        background_color: 0, 0, 0, 0
+                        background_normal: ""
+                        background_down: ""
+                        color: 0.35, 0.2, 0.6, 1
+                        font_size: "16sp"
+                        bold: True
+                        on_release: app.set_profile("avanzado")
+
+                    Label:
+                        text: "Experienciado. Rutinas desafiantes y metas avanzadas para maximizar tu rendimiento y superar tus límites."
+                        font_size: "13sp"
+                        color: 0.5, 0.5, 0.55, 1
+                        text_size: 350, None
+                        size_hint_y: None
+                        height: self.texture_size[1]
+
+            Widget:
+
+<MenuScreen>:
+    name: "menu"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: "24dp", "32dp"
+        spacing: "24dp"
+
+        Widget:
+            size_hint_y: 0.15
+
+        Label:
+            text: "movIA"
+            font_size: "42sp"
+            bold: True
+            color: 0, 0.48, 1, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(8)
+
+        Label:
+            text: "Entrena en casa con realidad aumentada\ny guía de postura."
+            font_size: "17sp"
+            text_size: self.width * 0.9, None
+            halign: "center"
+            color: 0.56, 0.56, 0.58, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(16)
+
+        Widget:
+            size_hint_y: 0.2
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: "0dp", "16dp"
+            spacing: "10dp"
+            size_hint_y: None
+            height: "120dp"
+
+            Button:
+                text: "Iniciar"
+                size_hint_y: None
+                height: "44dp"
+                background_color: 0.05, 0.4, 0.9, 1
+                background_normal: ""
+                background_down: ""
+                color: 1, 1, 1, 1
+                font_size: "16sp"
+                bold: True
+                on_release: app.go_to_exercises()
+
+            Button:
+                text: "Configuración"
+                size_hint_y: None
+                height: "44dp"
+                background_color: 1, 1, 1, 1
+                background_normal: ""
+                background_down: ""
+                color: 0.05, 0.35, 0.85, 1
+                font_size: "16sp"
+                bold: True
+                on_release: app.show_config()
+
+        Widget:
+
+<ExerciseScreen>:
+    name: "exercises"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: "20dp", "24dp"
+        spacing: "20dp"
+
+        Label:
+            text: "Elige un ejercicio"
+            font_size: "28sp"
+            bold: True
+            color: 0.09, 0.09, 0.1, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(4)
+
+        Label:
+            text: "La cámara se abrirá y se contarán solo las repeticiones correctas."
+            font_size: "15sp"
+            text_size: self.width * 0.95, None
+            halign: "center"
+            color: 0.56, 0.56, 0.58, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(12)
+
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "10dp"
+            padding: "0dp", "8dp"
+
+            Button:
+                text: "Sentadillas"
+                size_hint_y: None
+                height: "44dp"
+                background_color: 1, 1, 1, 1
+                background_normal: ""
+                background_down: ""
+                color: 0.05, 0.05, 0.1, 1
+                font_size: "16sp"
+                bold: True
+                on_release: app.start_workout("sentadilla")
+
+            Button:
+                text: "Flexiones de pecho"
+                size_hint_y: None
+                height: "44dp"
+                background_color: 1, 1, 1, 1
+                background_normal: ""
+                background_down: ""
+                color: 0.05, 0.05, 0.1, 1
+                font_size: "16sp"
+                bold: True
+                on_release: app.start_workout("flexion")
+
+            Button:
+                text: "Levantamiento de rodillas"
+                size_hint_y: None
+                height: "44dp"
+                background_color: 1, 1, 1, 1
+                background_normal: ""
+                background_down: ""
+                color: 0.05, 0.05, 0.1, 1
+                font_size: "16sp"
+                bold: True
+                on_release: app.start_workout("rodillas")
+
+        Widget:
+
+        HighlightButton:
+            text: "Volver al menú"
+            size_hint_y: None
+            height: "40dp"
+            on_release: app.go_to_menu()
+
+<GuideScreen>:
+    name: "guide"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: "16dp", "20dp"
+        spacing: "16dp"
+
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "48dp"
+            spacing: "10dp"
+            padding: "8dp", "4dp"
+            canvas.before:
+                Color:
+                    rgba: 0.15, 0.2, 0.3, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            HighlightButton:
+                text: "Volver"
+                size_hint_x: None
+                width: "90dp"
+                on_release: app.go_to_exercises()
+
+            Label:
+                text: "Guía"
+                font_size: "18sp"
+                bold: True
+                color: 1, 1, 1, 1
+
+            HighlightButton:
+                text: "Saltar"
+                size_hint_x: None
+                width: "90dp"
+                on_release: app.skip_guide()
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.7
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [16,]
+
+            Image:
+                id: camera_view
+                allow_stretch: True
+                keep_ratio: True
+
+        Label:
+            text: "Mira cómo se hace el ejercicio correctamente"
+            font_size: "15sp"
+            color: 0.2, 0.2, 0.25, 1
+            halign: "center"
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1] + dp(8)
+
+        Button:
+            text: "Empezar ejercicio"
+            size_hint_y: None
+            height: "44dp"
+            background_color: 0.05, 0.4, 0.9, 1
+            background_normal: ""
+            background_down: ""
+            color: 1, 1, 1, 1
+            font_size: "16sp"
+            bold: True
+            on_release: app._start_workout_direct()
+
+<WorkoutScreen>:
+    name: "workout"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: "16dp", "20dp"
+        spacing: "16dp"
+
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "48dp"
+            spacing: "10dp"
+            padding: "8dp", "4dp"
+            canvas.before:
+                Color:
+                    rgba: 0.15, 0.2, 0.3, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            HighlightButton:
+                text: "Volver"
+                size_hint_x: None
+                width: "90dp"
+                on_release: app.go_to_exercises()
+
+            Label:
+                text: app.current_exercise_name
+                font_size: "18sp"
+                bold: True
+                color: 1, 1, 1, 1
+
+            Button:
+                text: "Detener"
+                size_hint_x: None
+                width: "90dp"
+                height: "40dp"
+                background_color: 0.85, 0.2, 0.15, 1
+                background_normal: ""
+                background_down: ""
+                color: 1, 1, 1, 1
+                font_size: "15sp"
+                bold: True
+                on_release: app.stop_session()
+
+        # Cámara con botones de acción visibles debajo
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.62
+            spacing: "0dp"
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [16,]
+
+            Image:
+                id: camera_view
+                allow_stretch: True
+                keep_ratio: True
+
+            # Botones Calibrar, Ver guía, Reiniciar - fondo oscuro, texto blanco
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: None
+                height: "52dp"
+                spacing: "10dp"
+                padding: "10dp", "8dp"
+                canvas.before:
+                    Color:
+                        rgba: 0.2, 0.25, 0.35, 1
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+                HighlightButton:
+                    text: "Calibrar"
+                    size_hint_x: 0.33
+                    on_release: app.start_manual_calibration()
+
+                RoundedButton:
+                    text: "Ver guía"
+                    size_hint_x: 0.33
+                    on_release: app.go_back_to_guide()
+
+                RoundedButton:
+                    text: "Reiniciar"
+                    size_hint_x: 0.33
+                    on_release: app.reset_rep_count()
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.28
+            spacing: "8dp"
+            padding: "0dp", "4dp"
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: "52dp"
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12,]
+                padding: "12dp", "6dp"
+
+                Label:
+                    id: rep_label
+                    text: "Repeticiones: 0"
+                    font_size: "18sp"
+                    bold: True
+                    color: 0.09, 0.09, 0.1, 1
+
+                Label:
+                    id: status_label
+                    text: "Estado: "
+                    font_size: "14sp"
+                    color: 0.56, 0.56, 0.58, 1
+
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: None
+                height: "36dp"
+                padding: "0dp", "2dp"
+
+                Label:
+                    text: "Progreso total"
+                    font_size: "14sp"
+                    color: 0.56, 0.56, 0.58, 1
+                    size_hint_x: 0.5
+
+                Label:
+                    id: stats_label
+                    text: "Sin datos"
+                    font_size: "14sp"
+                    color: 0.09, 0.09, 0.1, 1
+                    size_hint_x: 0.5
+                    text_size: self.size
+                    halign: "right"
+                    valign: "middle"
+
+
+ScreenManager:
+    id: screen_manager
+    AuthRequiredScreen:
+    AuthScreen:
+    RegisterScreen:
+    ProfileScreen:
+    MenuScreen:
+    ExerciseScreen:
+    GuideScreen:
+    WorkoutScreen:

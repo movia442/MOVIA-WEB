@@ -1,0 +1,79 @@
+{
+  "sessions": [
+    {
+      "datetime": "2026-02-13T09:59:10",
+      "exercise": "rodillas",
+      "repetitions": 3
+    },
+    {
+      "datetime": "2026-02-13T10:01:35",
+      "exercise": "rodillas",
+      "repetitions": 11
+    },
+    {
+      "datetime": "2026-02-13T11:34:05",
+      "exercise": "rodillas",
+      "repetitions": 6
+    },
+    {
+      "datetime": "2026-02-13T11:45:45",
+      "exercise": "rodillas",
+      "repetitions": 10
+    },
+    {
+      "datetime": "2026-02-13T11:52:17",
+      "exercise": "rodillas",
+      "repetitions": 2
+    },
+    {
+      "datetime": "2026-02-13T11:59:39",
+      "exercise": "rodillas",
+      "repetitions": 2
+    },
+    {
+      "datetime": "2026-02-13T12:02:39",
+      "exercise": "rodillas",
+      "repetitions": 1
+    },
+    {
+      "datetime": "2026-02-13T13:24:01",
+      "exercise": "rodillas",
+      "repetitions": 2
+    },
+    {
+      "datetime": "2026-03-02T20:12:52",
+      "exercise": "rodillas",
+      "repetitions": 5
+    },
+    {
+      "datetime": "2026-03-02T21:19:40",
+      "exercise": "rodillas",
+      "repetitions": 3
+    },
+    {
+      "datetime": "2026-03-03T08:54:05",
+      "exercise": "rodillas",
+      "repetitions": 5
+    },
+    {
+      "datetime": "2026-03-03T09:00:02",
+      "exercise": "rodillas",
+      "repetitions": 2
+    },
+    {
+      "datetime": "2026-03-03T09:09:48",
+      "exercise": "rodillas",
+      "repetitions": 2
+    },
+    {
+      "datetime": "2026-03-03T09:10:54",
+      "exercise": "rodillas",
+      "repetitions": 1
+    },
+    {
+      "datetime": "2026-03-03T09:22:06",
+      "exercise": "rodillas",
+      "repetitions": 7
+    }
+  ]
+}
